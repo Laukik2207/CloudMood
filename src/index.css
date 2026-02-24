@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Main Colors */
+  --bg-dark: #1e1e1e;
+  --panel-bg: rgba(40, 40, 40, 0.4);
+  --panel-border: rgba(255, 255, 255, 0.05);
+
+  /* Text */
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+
+  /* Accents */
+  --accent-sun: #ffc107;
+  --accent-storm: #f39c12;
+  --accent-winter: #3498db;
+
+  /* Spacing & Rad */
+  --border-radius: 24px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 40px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #121212;
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Base utility classes for the glassmorphism panels */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,41 @@
+.temp-graph-container {
+    width: 100%;
+    height: 80px;
+    position: absolute;
+    top: -40px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.temp-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Drawing Animation */
+.graph-main-line,
+.graph-glow-line {
+    stroke-dasharray: 2000;
+    stroke-dashoffset: 2000;
+    transition: stroke-dashoffset 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.loaded .graph-main-line,
+.loaded .graph-glow-line {
+    stroke-dashoffset: 0;
+}
+
+/* Fill Fade Animation */
+.graph-fill {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 2s ease, transform 2s ease;
+}
+
+.loaded .graph-fill {
+    opacity: 1;
+    transform: translateY(0);
+}

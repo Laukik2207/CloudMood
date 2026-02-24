@@ -1,0 +1,260 @@
+.background-engine {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    transition: background 1.5s ease-in-out;
+    overflow: hidden;
+}
+
+/* Base Sky Gradients Layer 1 */
+.sunny-day {
+    background: linear-gradient(180deg, #3a82ee 0%, #68a4ef 50%, #abcbf5 100%);
+}
+
+.sunny-night {
+    background: linear-gradient(180deg, #09152b 0%, #172847 100%);
+}
+
+.clouds-day {
+    background: linear-gradient(180deg, #7c98b3 0%, #a4b8c9 100%);
+}
+
+.clouds-night {
+    background: linear-gradient(180deg, #1b263b 0%, #2a3b54 100%);
+}
+
+.rain-day {
+    background: linear-gradient(180deg, #536976 0%, #292e49 100%);
+}
+
+.rain-night {
+    background: linear-gradient(180deg, #131821 0%, #1f2733 100%);
+}
+
+.winter-day {
+    background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
+}
+
+.winter-night {
+    background: linear-gradient(180deg, #172a3a 0%, #0d1b2a 100%);
+}
+
+.storm-day {
+    background: linear-gradient(180deg, #2b3240 0%, #171c26 100%);
+}
+
+.storm-night {
+    background: linear-gradient(180deg, #12141a 0%, #080a0d 100%);
+}
+
+
+/* SVG Container (Layer 2) */
+.weather-layer-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* Soft Overlay Glows (Layer 3) */
+.environment-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.3;
+}
+
+.sunny-day-overlay {
+    background: radial-gradient(circle at center, #ffffff 0%, transparent 80%);
+}
+
+.sunny-night-overlay {
+    background: radial-gradient(circle at center, #ffffff 0%, transparent 70%);
+    opacity: 0.1;
+}
+
+.clouds-day-overlay {
+    background: radial-gradient(circle at center, #ffffff 0%, transparent 90%);
+    opacity: 0.4;
+}
+
+.clouds-night-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+    opacity: 0.3;
+    mix-blend-mode: normal;
+}
+
+.rain-day-overlay {
+    background: linear-gradient(180deg, transparent 50%, rgba(200, 210, 220, 0.4) 100%);
+    mix-blend-mode: normal;
+}
+
+.rain-night-overlay {
+    background: linear-gradient(180deg, transparent 50%, rgba(10, 15, 20, 0.6) 100%);
+    mix-blend-mode: normal;
+}
+
+.winter-day-overlay {
+    background: linear-gradient(180deg, transparent 50%, rgba(255, 255, 255, 0.4) 100%);
+    mix-blend-mode: normal;
+}
+
+.winter-night-overlay {
+    background: radial-gradient(circle at center, #ffffff 0%, transparent 80%);
+    opacity: 0.1;
+}
+
+.storm-day-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 100%);
+    mix-blend-mode: normal;
+}
+
+.storm-night-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+    mix-blend-mode: normal;
+}
+
+
+/* --- SVG Controlled Animations --- */
+
+.sun-group {
+    animation: sunPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+.moon-group {
+    animation: moonPulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes moonPulse {
+    0% {
+        transform: scale(1) translateY(0);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1.02) translateY(-5px);
+        opacity: 1;
+    }
+}
+
+.cloud-drift {
+    animation: cloudDrift 40s linear infinite;
+}
+
+@keyframes cloudDrift {
+    0% {
+        transform: translateX(-50px);
+    }
+
+    50% {
+        transform: translateX(50px);
+    }
+
+    100% {
+        transform: translateX(-50px);
+    }
+}
+
+.star-twinkle {
+    animation: starPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes starPulse {
+    0% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.rain-fall {
+    animation: rainDrop 1s linear infinite;
+}
+
+@keyframes rainDrop {
+    0% {
+        transform: translateY(-200px);
+    }
+
+    100% {
+        transform: translateY(200px);
+    }
+}
+
+.snow-fall {
+    animation: snowDrift 15s linear infinite;
+}
+
+@keyframes snowDrift {
+    0% {
+        transform: translateY(-100px) translateX(0);
+    }
+
+    50% {
+        transform: translateY(500px) translateX(20px);
+    }
+
+    100% {
+        transform: translateY(1100px) translateX(-10px);
+    }
+}
+
+.lightning-flash-svg {
+    animation: lightningStrike 8s infinite;
+}
+
+@keyframes lightningStrike {
+
+    0%,
+    95%,
+    100% {
+        opacity: 0;
+    }
+
+    96%,
+    98% {
+        opacity: 0.8;
+    }
+}
+
+.flash-glow {
+    animation: lightningGlow 8s infinite;
+}
+
+@keyframes lightningGlow {
+
+    0%,
+    95%,
+    100% {
+        opacity: 0;
+    }
+
+    96%,
+    98% {
+        opacity: 1;
+    }
+}
